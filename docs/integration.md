@@ -1,6 +1,6 @@
 # Installation and host boundaries
 
-The standard installation delivers the complete kit: persistent guidance, setup, and repair. Installation is explicit; subsequent ordinary requests need no activation phrase or mandatory prompt rewriting. No independently installed skill or user-global configuration is changed by Mutual Bearing's setup command.
+The standard installation delivers the complete kit: persistent guidance, setup, and repair. Installation is explicit; subsequent ordinary requests need no activation phrase or mandatory prompt rewriting. Setup changes only the directory you name; it touches user-level configuration only when you [name that directory](#install-for-every-project-of-one-user).
 
 ## Install the skill kit
 
@@ -37,6 +37,19 @@ node .agents/skills/mutual-bearing-setup/scripts/setup.mjs install --project . -
 ```
 
 That example is appropriate when `.omp/AGENTS.md` is the existing loaded surface. Do not create a higher-priority file merely to make loading work: it can shadow unrelated instructions. In Oh My Pi, context files at the same directory depth compete by provider precedence; an existing native `.omp/AGENTS.md` can shadow root `AGENTS.md`. Settings and nearer project directories can affect discovery too. Inspect the actual host context and select the correct file before integration.
+
+### Install for every project of one user
+
+`--project` names the directory that holds the instruction file, so it can also be a host's user-level directory when you deliberately want the guidance in all your sessions:
+
+```sh
+npx mutual-bearing@latest install --project ~/.omp/agent                          # Oh My Pi
+npx mutual-bearing@latest install --project ~/.claude --instructions CLAUDE.md    # Claude Code
+```
+
+Do not also install it in a project, or the host loads the block twice. Put your own rules outside the markers: setup refuses to update or remove a block that was edited by hand.
+
+Some hosts do not give user-level or project instructions to subagents. Oh My Pi withholds every `AGENTS.md` from task subagents and gives them `RULES.md` instead. Keep the full guidance in the main session, which interprets the user; put only short rules that every helper needs in the file that the host gives helpers, and the rest in each brief.
 
 Setup requires an explicit existing project directory and confines the chosen instruction file to it. It records ownership under `.mutual-bearing/setup.json`, preserves unrelated text, and refuses ambiguous markers, unsafe paths, unknown conflicting blocks, or local edits to its owned block. It does not merge away local policy decisions or provide a destructive force option. Resolve conflicts with the human while preserving unaffected instructions.
 

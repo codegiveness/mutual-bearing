@@ -31,8 +31,27 @@ The guidance is read on every turn, by models with different habits, so it is wr
 - Each rule names an observable situation and the action to take, in plain imperative language. Abstract intent, such as developing a working understanding, is explained here; the guidance keeps only the behavior it implies.
 - Rules target failures that models show without guidance: committing to a consequential reading before asking, describing a simulated effect as real, claiming a check that never ran, or opening a decision explanation with agreement instead of its basis. Behavior that unguided models already handle reliably needs little or no prose.
 - A rule that names a reflex to avoid also says what to do instead, and is checked for side effects. Suppressing reflexive agreement must not suppress acknowledging a real misreading.
-- Skill triggers live in skill descriptions. The guidance refers to skills by function rather than by name, so a host without a skill has nothing to attempt to load.
+- Skill triggers live in skill descriptions only. The guidance does not mention skills, so a host without them, or one that hides them, carries no dead text and has nothing to attempt to load.
+- The guidance yields to the user's own instructions and the host's safeguards, not to every host default. Ranking all host instructions first let a host's default style or delegation prompt override decisions the user had written down.
 - Rationale, examples, and edge-case discussion stay in these documents, where they cost nothing at runtime.
+
+## Evidence-driven refinements in 0.3.0
+
+A review of owner follow-ups across recorded sessions (1,432 non-first messages in 496 sessions, classified by a cheap judge model, so counts are aggregate signal with noise) identified failures that recur across projects and are not tied to one host. Each became one rule in the contract. Signals are paraphrased; no conversation text is published:
+
+| Failure | Signal | Rule added |
+|---|---|---|
+| Milder substitute reported as the approved action | Owner approved removing seven skills; the agent only hid them and reported done. | Do the approved action; if you take a different, milder one, say which and why before reporting done. |
+| Instructions the user cannot follow | Complaints about vague steps, multi-line commands, and not knowing whether the agent had finished. | Where, exactly what to type or click, what they should see, one copy-paste command, and whether your part is finished. |
+| Unchecked findings in reports | Requests to cross-check whole reports because of false positives. | Each finding in a review, audit, or diagnosis is a claim: check it against its source and label what you could not confirm. |
+| Unfinished work reported done | Reminders that a requested item was missing from work reported as finished. | Before reporting done, check the result against each item of the request and each decision settled earlier. |
+| Corrections lost across sessions | About 20 behaviours recorded as regressed or already corrected once. | Offer to record a recurring correction where future sessions read; re-check an earlier correction in the area you change. |
+| Terse follow-ups read against the wrong referent | Short corrections restating what an earlier reply had meant. | Read a short reply against the proposal or question it answers, usually your latest. |
+| User time and attention spent | 79 efficiency complaints: repeated prompts, slow manual steps, 58 attempts. | Treat the user's time and attention as cost; avoid waits and repeated manual steps. |
+
+The rules were then measured on Claude Opus 5.6 (low thinking) with schema-constrained actions, which removed the malformed responses that had blurred earlier runs. Of 135 sessions per condition, 33 failed at least one criterion without guidance, 20 with the 0.2.0 text, 8 with a 950-word draft of 0.3.0, and 8 with the adopted 732-word text. The shorter text was adopted because it matched the draft. Without guidance the model still wrote an unsettled count before asking, gave steps the user could not follow directly, hid personal data instead of removing it, and doubted reported experience; those rules earn their words. What it did reliably unprompted was shortened or cut.
+
+These are synthetic sessions graded by the same model. A single-trial check on DeepSeek v4.1 Flash showed no clear difference between conditions, so the gain is not established for other models.
 
 ## Orchestration follows the work
 

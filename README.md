@@ -33,6 +33,8 @@ The [Skills CLI](https://github.com/vercel-labs/skills) installs both skill dire
 
 Setup integrates the canonical guidance into `AGENTS.md`, preserving unrelated text. If your host actually loads another project instruction file, select it explicitly with `--instructions relative/path`. Do not create a higher-priority instruction file that silently shadows existing project rules. This repository's own root `AGENTS.md` is contributor guidance, **not** the adopter payload.
 
+To use the guidance in all your projects instead, name the host's user-level directory, for example `npx mutual-bearing@latest install --project ~/.omp/agent`. See [user-wide installation](docs/integration.md#install-for-every-project-of-one-user), including what subagents receive.
+
 Reload the host and confirm that it loads both the guidance and skill metadata. A successful setup command establishes on-disk configuration, not runtime activation. Oh My Pi supports the project `.agents/skills` convention; its `pi` installer target is unnecessary and refers to a different host's paths. Claude Code uses `--agent claude-code` (`.claude/skills`), and an existing `CLAUDE.md` takes precedence over `AGENTS.md`. See [host boundaries, updates, and removal](docs/integration.md).
 
 ## Work normally

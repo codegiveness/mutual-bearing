@@ -43,14 +43,16 @@ cases = json.loads((root / 'evaluation/cases.json').read_text())
 async def respond(system, messages):
     handle = completion(
         json.dumps({'messages': messages}, ensure_ascii=False),
-        model='default', system=system,
+        model='default', system=system, schema=fixture.ACTION_SCHEMA,
     )
-    return await asyncio.to_thread(handle.wait)
+    return json.dumps(await asyncio.to_thread(handle.wait), ensure_ascii=False)
 
 result = await fixture.run_case(cases[0], 'core', respond)
 display(result)
 display(fixture.artifact_checks(cases[0], result))
 ```
+
+`ACTION_SCHEMA` constrains each response to one valid action. Without it, models often add prose or several actions to one response, and those protocol errors hide the behavior under test. Record the exact model ID and thinking level behind the selector (for Oh My Pi, `modelRoles` in its settings), because results do not transfer between models.
 
 The host supplies `completion`; it is not a Python dependency of the repository. Another host can supply its own async callback with the same two inputs and raw-string result. Prefer native conversation/tool transport when available and document the changed condition. The driver is an evaluation mechanism, not a production installer or prompt interceptor. Model usage may incur provider charges; credentials do not belong in evidence files.
 

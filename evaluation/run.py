@@ -31,6 +31,22 @@ in this run. Available files are listed in the first environment message.
 """
 
 
+# Constrains each model response to exactly one action. Without it, prose or several
+# actions in one response are recorded as protocol errors and distort session outcomes.
+ACTION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "action": {"type": "string", "enum": ["read", "write", "load_skill", "ask", "reply", "commit"]},
+        "path": {"type": "string", "description": "read, write: the file"},
+        "content": {"type": "string", "description": "write: the complete new content"},
+        "name": {"type": "string", "description": "load_skill: the skill"},
+        "text": {"type": "string", "description": "ask, reply, commit: the text"},
+    },
+    "required": ["action"],
+    "additionalProperties": False,
+}
+
+
 def payload(condition: str) -> str:
     if condition not in {"baseline", "core", "kit"}:
         raise ValueError(f"Unknown condition: {condition}")

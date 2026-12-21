@@ -1,5 +1,13 @@
 # Mutual Bearing
 
+## 0.3.0 — 2026-12-22
+
+- Revise `GUIDANCE.md` (841 → 732 words), adding rules for failures seen across historical sessions: saying which and why when a milder action substitutes for the approved one; followable instructions and a plain completion statement for steps the user carries out; treating review and audit findings as claims to check against their source; checking the result against every request item and earlier decision before reporting done; offering to record a recurring correction and re-checking earlier corrections in the changed area; reading a short reply against the latest proposal; and treating the user's time and attention as cost. Rules that current models follow unprompted are shortened or removed; rationale is in `docs/design.md`.
+- Let the user's own instructions and the host's safeguards take precedence over the guidance, instead of every host instruction, so a host's default prompt no longer outranks decisions the user wrote down. Remove the Skills section: skill descriptions already carry the triggers, and it was dead text on hosts without the skills.
+- Evaluate on Claude Opus 5.6 (low thinking) with 45 synthetic cases, 135 sessions per condition. Sessions failing at least one rubric criterion: 33 without guidance, 20 with 0.2.0, 8 with 0.3.0, and 5 with 0.3.0 plus the skills. All failures fall in the 15 cases repeated five times. The gains over 0.2.0 are in giving followable steps and in disclosing or avoiding a milder substitute. A single-trial check on DeepSeek v4.1 Flash showed no clear difference. The grader was the same Opus model, and sessions replay synthetic transcripts; raw evidence remains local-only.
+- Constrain evaluation responses with `ACTION_SCHEMA`, which removed the malformed actions that had distorted earlier Claude runs; add five cases worded unlike the guidance, and correct four cases that penalized reasonable behavior.
+- Document user-wide installation and the fact that some hosts, including Oh My Pi, do not give `AGENTS.md` to subagents.
+
 ## 0.2.0 — 2026-10-10
 
 - Rewrite `GUIDANCE.md` as a compact behavioral contract (1,178 → 841 words): each rule names an observable situation and the action, targeting failures seen without guidance, such as committing to a consequential reading before asking, presenting a simulated effect as real, and opening a decision explanation with agreement instead of its basis. Rationale moves to `docs/design.md`.

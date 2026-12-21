@@ -6,7 +6,7 @@
 
 - Keep the project standalone: no external skill dependency, mandatory prompt-rewriting step, or second behavioral policy in the documentation. Skills are installed together and loaded selectively; setup is explicit, and repair adds diagnostic depth without being required for the core responsibilities.
 - Edit policy only in `GUIDANCE.md`, then run `node scripts/sync-guidance.mjs`. Never hand-edit `skills/mutual-bearing-setup/assets/GUIDANCE.md`.
-- Keep `GUIDANCE.md` a compact contract as described in `docs/design.md`: each rule names a situation and the action, any reflex it names comes with what to do instead, and skills are referenced by function. Put rationale and examples in `docs/`, not in the guidance.
+- Keep `GUIDANCE.md` a compact contract as described in `docs/design.md`: each rule names a situation and the action, any reflex it names comes with what to do instead, and skills are not mentioned. Put rationale and examples in `docs/`, not in the guidance.
 - Use `docs/design.md` for architectural boundaries, `docs/diagnosis.md` for awareness and repair distinctions, and `docs/integration.md` for adoption. Explain the project's own behavior rather than cataloguing inspirations. Preserve required copyright notices in the license files.
 - Preserve the user's goals, authority, and meaningful constraints when changing wording. Universal applicability is an objective, not proof of complete awareness, host loading, automatic interruption, or human agreement.
 - Source material and independently installed tools outside this checkout are outside the editing scope.
