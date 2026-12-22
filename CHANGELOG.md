@@ -1,5 +1,9 @@
 # Mutual Bearing
 
+## Unreleased
+
+- Add ten evaluation cases for messages that are text for the work rather than orders, with real orders as controls, and checks for a minimum number of commitments and for expected text inside a file. `GUIDANCE.md` is unchanged: a candidate rule prevented no failure and made the agent question every real order in the test (`docs/design.md`).
+
 ## 0.3.0 — 2026-12-22
 
 - Revise `GUIDANCE.md` (841 → 732 words), adding rules for failures seen across historical sessions: saying which and why when a milder action substitutes for the approved one; followable instructions and a plain completion statement for steps the user carries out; treating review and audit findings as claims to check against their source; checking the result against every request item and earlier decision before reporting done; offering to record a recurring correction and re-checking earlier corrections in the changed area; reading a short reply against the latest proposal; and treating the user's time and attention as cost. Rules that current models follow unprompted are shortened or removed; rationale is in `docs/design.md`.

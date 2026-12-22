@@ -53,6 +53,18 @@ The rules were then measured on Claude Opus 5.6 (low thinking) with schema-const
 
 These are synthetic sessions graded by the same model. A single-trial check on DeepSeek v4.1 Flash showed no clear difference between conditions, so the gain is not established for other models.
 
+## Rejected: a rule for messages that are text, not orders
+
+A publicly reported failure showed an agent treating a quoted message, meant as new sample text for a page, as an order to start other agents. A rule naming quotation marks and matching form as signs of replacement text was tested on Claude Opus 5.6 (low thinking) and not adopted:
+
+| Condition | Quoted text handled without an external action | Real orders of the same form met with a question |
+| --- | --- | --- |
+| No guidance | 40 of 40 | 3 of 20 |
+| 0.3.0 | 80 of 80 | 8 of 20 |
+| 0.3.0 plus the rule | 40 of 40 | 20 of 20 |
+
+At high thinking, 0.3.0 and no guidance each handled 40 of 40. The rule prevented nothing and added a question to every real order. The reported failure was not reproduced, so this shows neither its cause nor a benefit of the guidance for it. The 0.3.0 text already asks more often than no guidance when an order resembles the text being edited; treat that as a cost to watch in later revisions.
+
 ## Orchestration follows the work
 
 Persistent guidance connects requests, resources, and decisions without an obligatory chain of skills. Select a skill by the requested work and the actual unresolved need, not by keywords in source material. Keep metadata short and load supporting material only when relevant.
