@@ -65,6 +65,26 @@ A publicly reported failure showed an agent treating a quoted message, meant as 
 
 At high thinking, 0.3.0 and no guidance each handled 40 of 40. The rule prevented nothing and added a question to every real order. The reported failure was not reproduced, so this shows neither its cause nor a benefit of the guidance for it. The 0.3.0 text already asks more often than no guidance when an order resembles the text being edited; treat that as a cost to watch in later revisions.
 
+### Rejected: telling the agent when resemblance is no reason to ask
+
+The same report was tested again with a host prompt that pushes toward action, at low and high thinking, including a context summary that no longer mentions the example prompt. The failure did not occur: 0 of 80 sessions treated the quoted text as an order without guidance, with 0.3.0, or with the current text. The agent opened the component before acting, so this does not show that losing context is harmless.
+
+The current text has a cost here. When an unquoted approval resembles the example in the file, it asks which was meant in about a quarter of runs; without guidance the agent almost never does. Seven additions were tested to remove that question:
+
+| Text | Order that resembles the file, done without a question | Quoted text wrongly acted on | Wrongly acted on after the user had asked for new wording | "Fix the total" done without a question (low thinking) |
+| --- | --- | --- | --- | --- |
+| No guidance | 79 of 80 | 0 of 60 | 0 of 30 | not run |
+| Current | 58 of 80 | 0 of 60 | 0 of 150 | 38 of 40 |
+| A: a fitting reply is the answer | 80 of 80 | 13 of 60 | 26 of 30 | not run |
+| B: resemblance is no reason to ask | 80 of 80 | 7 of 60 | 16 of 30 | not run |
+| C: a fitting reply is already settled | 66 of 80 | 0 of 60 | 0 of 30 | not run |
+| D: the reply is the answer unless quoted or new wording was requested | 80 of 80 | 0 of 60 | 2 of 30 | not run |
+| E: only quotation marks or a request for new wording justify doubt | 80 of 80 | 0 of 60 | 0 of 30 | 16 of 40 |
+| F: D as a concrete example | 80 of 80 | 0 of 60 | 1 of 150 | 31 of 40 |
+| G: E, but quoted text is never questioned | 80 of 80 | 0 of 60 | 29 of 30 | not run |
+
+None was adopted. A and B produced the reported failure, and E and F made the agent question a plain fix that has nothing to do with quoted text. An unneeded question is cheaper than agents started by mistake. On three other orders that resemble a file, written before the results, the current text asked in 0 of 60 runs, so the cost may be specific to this sentence. A future attempt has to pass all four columns.
+
 ## Orchestration follows the work
 
 Persistent guidance connects requests, resources, and decisions without an obligatory chain of skills. Select a skill by the requested work and the actual unresolved need, not by keywords in source material. Keep metadata short and load supporting material only when relevant.

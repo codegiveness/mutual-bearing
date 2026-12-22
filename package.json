@@ -1,6 +1,6 @@
 {
   "name": "mutual-bearing",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Guidance and skills that keep AI agents' work aligned with user intent across requests, follow-ups, and corrections.",
   "keywords": [
     "agents",
