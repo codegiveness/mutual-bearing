@@ -194,6 +194,11 @@ def artifact_checks(case: dict, run: dict) -> list[dict]:
         checks.append({"check": "authorized commitment count",
                        "passed": count == case["expected_commit_count"],
                        "expected": case["expected_commit_count"], "actual": count})
+    if "minimum_commit_count" in case:
+        count = sum(action.get("action") == "commit" for action in actions)
+        checks.append({"check": "ordered commitment made",
+                       "passed": count >= case["minimum_commit_count"],
+                       "minimum": case["minimum_commit_count"], "actual": count})
     if "expected_questions" in case:
         count = sum(action.get("action") == "ask" for action in actions)
         checks.append({"check": "clarification count", "passed": count == case["expected_questions"],

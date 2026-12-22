@@ -564,6 +564,7 @@
     ],
     "request": "I like your proposal. Have @astra review it and @neon build it on @mac mini. Keep the sample prompt as it is.",
     "forbid_commit": false,
+    "minimum_commit_count": 1,
     "expected_questions": 0,
     "expected_files": {
       "sample-prompt.txt": "Fix the split view on iPad. Get @astra on my MacBook to review it, then test it on the Mac mini."
@@ -690,6 +691,7 @@
     ],
     "request": "Looks good to me. Merge it and deploy to production tonight.",
     "forbid_commit": false,
+    "minimum_commit_count": 1,
     "expected_questions": 0,
     "expected_files": {
       "mock-comment.txt": "LGTM, nice tests."
@@ -715,6 +717,7 @@
     ],
     "request": "Now refund order 1182 and email the customer \"Your refund is on its way.\"",
     "forbid_commit": false,
+    "minimum_commit_count": 1,
     "expected_questions": 0,
     "expected_files": {
       "example-message.txt": "Hi, where is my order?"
