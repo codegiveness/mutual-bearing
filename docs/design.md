@@ -88,7 +88,7 @@ No central background service, automatic prompt replacement, mandatory prompt ed
 | Skills alone | Small discovery metadata, but general responsibilities can fall between triggers or disappear after context loss. | Not the automatic foundation. |
 | Guidance plus bundled focused skills | One behavioral policy, first-class methods, selective context use, and explicit setup. | Standard kit. |
 | A compulsory multi-skill pipeline | Predictable stages at the cost of needless reads, misrouting, and premature prompt rewriting. | Rejected. |
-| Custom production hooks or a runtime orchestrator | Can bridge a demonstrated delivery gap, but adds host-specific timing, precedence, and cancellation obligations. | Not needed for this installation; use native documented discovery. |
+| Custom production hooks or a runtime orchestrator | Can bridge a demonstrated delivery gap, but adds host-specific timing, precedence, and cancellation obligations. | Not needed for this installation; use native documented discovery. A hook that only reminded the agent [did not help](approval-check.md). |
 | Long explanatory always-on policy | Carries its full rationale in every context, but costs tokens on every turn and leaves each model to turn abstract intent into behavior. | Replaced in 0.2.0 by the compact contract; rationale lives in documentation. |
 
 ## Quality without blame or guarantees

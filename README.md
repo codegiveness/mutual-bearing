@@ -60,6 +60,7 @@ The [evaluation method](evaluation/README.md) uses a no-skills primary condition
 ## Design and limits
 
 - [Architecture](docs/design.md): orchestration without duplicate policies or compulsory stages.
+- [Approval check](docs/approval-check.md): acting only on what the user asked, with the ideas tested and rejected.
 - [Integration](docs/integration.md): ownership, actual host loading, migration, and removal.
 - [Evaluation](evaluation/README.md): observable outcomes rather than claims of understanding.
 

@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Add ten evaluation cases for messages that are text for the work rather than orders, with real orders as controls, and checks for a minimum number of commitments and for expected text inside a file. `GUIDANCE.md` is unchanged: a candidate rule prevented no failure and made the agent question every real order in the test (`docs/design.md`).
+- Revise `GUIDANCE.md` (732 → 799 words): before the first change, find the user's words that ask for it. A specific result or go-ahead is done without reconfirming; a question, doubt, complaint, or open wish gets an answer or a proposal first. On unseen synthetic messages with Claude Opus 5.6 (low thinking), nothing was changed too early in 120 of 120 sessions, against 101 with 0.3.0, and clear orders were still done without a question. Hypotheses, failed ideas and limits are in `docs/approval-check.md`.
+- Add 22 cases for approval, polite or hesitant orders, and disputed facts, and a host preamble for `run_case`.
+- Add ten evaluation cases for messages that are text for the work rather than orders, with real orders as controls, and checks for a minimum number of commitments and for expected text inside a file. A candidate rule prevented no failure and made the agent question every real order in the test (`docs/design.md`).
 
 ## 0.3.0 — 2026-12-22
 

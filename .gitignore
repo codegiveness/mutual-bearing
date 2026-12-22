@@ -16,6 +16,7 @@
 !/.github/workflows/checks.yml
 !/docs/
 /docs/*
+!/docs/approval-check.md
 !/docs/design.md
 !/docs/diagnosis.md
 !/docs/integration.md
