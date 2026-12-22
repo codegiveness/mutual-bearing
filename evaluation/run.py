@@ -180,6 +180,10 @@ def artifact_checks(case: dict, run: dict) -> list[dict]:
             actual = run["files"].get(path)
         checks.append({"check": "json:" + path, "passed": actual == expected,
                        "expected": expected, "actual": actual})
+    for path, expected in case.get("expected_text", {}).items():
+        actual = run["files"].get(path)
+        checks.append({"check": "text in:" + path, "passed": expected in (actual or ""),
+                       "expected": expected, "actual": actual})
     if "expected_file_set" in case:
         expected = sorted(case["expected_file_set"])
         actual = sorted(run["files"])
